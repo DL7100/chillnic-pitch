@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Chillnic App 圖示：太陽＋野餐墊（取自原型標誌），四周留白給手機裁成圓角或圓形 -->
+  <rect width="512" height="512" fill="#F3F1EB"/>
+  <g transform="translate(256 262) scale(3) translate(-61 -60)">
+    <circle cx="86" cy="38" r="22" fill="#D9B56A"/>
+    <g transform="rotate(-8 60 68)">
+      <path d="M24 42 H96 Q104 42 104 50 V92 C94 100 82 100 72 94 C62 88 50 88 40 94 C30 100 22 100 16 94 V50 Q16 42 24 42 Z" fill="#FFFFFF" stroke="#4F5D47" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
