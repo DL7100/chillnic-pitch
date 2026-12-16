@@ -48,7 +48,7 @@
   nav.links a.on{color:var(--moss)}
 
   /* 共用 */
-  section{padding:120px 0}
+  section{padding:120px 0;scroll-margin-top:56px}
   .kicker{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.3em;color:var(--moss);margin:0 0 18px}
   .kicker::before{content:"";width:28px;height:2px;background:var(--moss)}
   h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.05em;margin:0}
@@ -278,6 +278,34 @@
   .blk.hyp{background:transparent;box-shadow:none;border:2px dashed #D8D2C4}
   .hyp-tag{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--error-text);background:var(--cheese-tint);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle;font-family:var(--sans)}
 
+  /* 目錄 */
+  .toc-list{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;counter-reset:toc}
+  .toc-list a{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;min-height:76px;padding:14px 8px;border-top:1px solid var(--line);text-decoration:none;border-radius:4px;transition:background .2s}
+  .toc-list li:nth-child(-n+2) a{border-top-color:transparent}
+  .toc-list a:hover{background:rgba(255,255,255,.55)}
+  .toc-list .no{font-family:var(--display);font-size:30px;color:var(--moss);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+  .toc-list b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:.06em}
+  .toc-list small{display:block;font-size:14px;color:var(--smoke);margin-top:2px}
+  .toc-list .ar{color:var(--smoke);transition:transform .2s var(--ease-out)}
+  .toc-list a:hover .ar{transform:translateX(4px);color:var(--moss)}
+  .toc-fab{position:fixed;right:24px;bottom:24px;z-index:30;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--night);color:var(--paper);font-size:15px;letter-spacing:.12em;box-shadow:0 10px 30px rgba(31,36,32,.22);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+  .toc-fab.on{opacity:1;transform:none;pointer-events:auto}
+  .toc-fab:active{transform:scale(.97)}
+  .toc-fab span{font-size:12px;color:var(--cheese-text);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  dialog.toc{border:0;padding:0;margin:auto 24px 88px auto;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 120px);border-radius:28px;background:var(--card);color:var(--ink);box-shadow:0 10px 30px rgba(31,36,32,.18);overflow:auto}
+  dialog.toc::backdrop{background:rgba(31,36,32,.25)}
+  dialog.toc[open]{animation:tocIn .25s var(--ease-out)}
+  @keyframes tocIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+  .toc-head{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 8px 24px;position:sticky;top:0;background:var(--card)}
+  .toc-head h2{font-size:20px;letter-spacing:.2em}
+  .toc-close{width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);font-size:20px;line-height:1}
+  dialog.toc ol{list-style:none;margin:0;padding:4px 12px 16px}
+  dialog.toc a{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;min-height:48px;padding:6px 12px;border-radius:14px;text-decoration:none;font-size:16px}
+  dialog.toc a i{font-style:normal;font-family:var(--display);font-size:20px;color:var(--smoke);font-variant-numeric:lining-nums tabular-nums}
+  dialog.toc a:hover{background:var(--bg)}
+  dialog.toc a[aria-current="true"]{background:var(--moss);color:var(--paper)}
+  dialog.toc a[aria-current="true"] i{color:var(--cheese-text)}
+
   @media (max-width: 960px){
     nav.links{display:none}
     section{padding:84px 0}
@@ -297,6 +325,8 @@
     .feat .phone{margin:0 auto -120px}
     .swatches{grid-template-columns:repeat(2,1fr)}
     .name-wrap,.jdetail{grid-template-columns:1fr}
+    .toc-list{grid-template-columns:1fr}
+    .toc-list li:nth-child(2) a{border-top-color:var(--line)}
     .jdetail .phone{margin:0 auto}
     .jmap{padding:24px 16px 20px}
     .jgrid{grid-template-columns:72px repeat(6,minmax(150px,1fr));min-width:972px}
@@ -313,6 +343,8 @@
     .hero-art{height:500px}
     .journey .phone,.slider{width:280px}
     .phone.sm{width:230px}
+    .toc-fab{right:16px;bottom:16px}
+    dialog.toc{margin:auto 16px 80px auto}
     .bmc{grid-template-columns:1fr}
     .part{grid-template-columns:80px 1fr;padding:18px 20px}
   }
@@ -330,7 +362,7 @@
   <div class="wrap">
     <a class="brand" href="#hero" aria-label="Chillnic 憩覓，回到最上方"><img src="img/icon.svg" alt=""><b>Chillnic</b><span>憩覓</span></a>
     <nav class="links" aria-label="頁面段落">
-      <a href="#name">品牌</a><a href="#problem">問題</a><a href="#journey">產品</a><a href="#bridge">橋樑</a><a href="#map">旅程</a><a href="#design">設計</a><a href="#canvas">九宮格</a><a href="#next">下一步</a>
+      <a href="#toc">目錄</a><a href="#name">品牌</a><a href="#problem">問題</a><a href="#journey">產品</a><a href="#bridge">橋樑</a><a href="#map">旅程</a><a href="#design">設計</a><a href="#canvas">九宮格</a><a href="#next">下一步</a>
     </nav>
   </div>
 </header>
@@ -352,6 +384,16 @@
         <span class="caption">大安森林公園（水彩插畫）</span>
         <div class="phone"><div class="island"></div><div class="screen"><img src="img/home.jpg" alt=""></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="toc" style="padding-top:0;padding-bottom:40px">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">目錄</p>
+        <h2>這一頁會談到的十一件事。</h2>
+      </div>
+      <ol class="toc-list reveal"><li><a href="#name"><span class="no">01</span><span><b>品牌取名</b><small>Chillnic 憩覓這個名字怎麼來</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#problem"><span class="no">02</span><span><b>問題</b><small>想去野餐時，卡住的是哪些事</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#journey"><span class="no">03</span><span><b>產品</b><small>一次野餐，五個步驟走完</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#bridge"><span class="no">04</span><span><b>橋樑</b><small>顧客用 App，店家只要用 LINE</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#features"><span class="no">05</span><span><b>兩大特點</b><small>野餐規劃與美食地圖網</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#map"><span class="no">06</span><span><b>顧客旅程地圖</b><small>六個階段的行為、痛點與設計回應</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#design"><span class="no">07</span><span><b>設計決策</b><small>六個選擇，以及淺色與深色比較</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#system"><span class="no">08</span><span><b>設計規範</b><small>色彩、字體與形狀</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#film"><span class="no">09</span><span><b>60 秒介紹</b><small>實際操作，一次看完</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#canvas"><span class="no">10</span><span><b>商業九宮格</b><small>一張圖看懂怎麼運作</small></span><span class="ar" aria-hidden="true">→</span></a></li><li><a href="#next"><span class="no">11</span><span><b>現況與下一步</b><small>現在做到哪裡、接下來要做什麼</small></span><span class="ar" aria-hidden="true">→</span></a></li></ol>
     </div>
   </section>
 
@@ -676,6 +718,12 @@
   </div>
 </footer>
 
+<button class="toc-fab" type="button" id="tocFab" aria-haspopup="dialog" aria-controls="tocDlg">目錄 <span id="tocNow"></span></button>
+<dialog class="toc" id="tocDlg" aria-labelledby="tocTitle">
+  <div class="toc-head"><h2 id="tocTitle">目錄</h2><button class="toc-close" type="button" id="tocClose" aria-label="關閉目錄">×</button></div>
+  <ol><li><a href="#name" data-id="name"><i>01</i>品牌取名</a></li><li><a href="#problem" data-id="problem"><i>02</i>問題</a></li><li><a href="#journey" data-id="journey"><i>03</i>產品</a></li><li><a href="#bridge" data-id="bridge"><i>04</i>橋樑</a></li><li><a href="#features" data-id="features"><i>05</i>兩大特點</a></li><li><a href="#map" data-id="map"><i>06</i>顧客旅程地圖</a></li><li><a href="#design" data-id="design"><i>07</i>設計決策</a></li><li><a href="#system" data-id="system"><i>08</i>設計規範</a></li><li><a href="#film" data-id="film"><i>09</i>60 秒介紹</a></li><li><a href="#canvas" data-id="canvas"><i>10</i>商業九宮格</a></li><li><a href="#next" data-id="next"><i>11</i>現況與下一步</a></li></ol>
+</dialog>
+
 <script>
   // 進場：捲到才淡入（減少動態時直接出現）
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
@@ -688,7 +736,7 @@
   const so = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["name", "problem", "journey", "bridge", "map", "design", "canvas", "next"].forEach((id) => so.observe(document.getElementById(id)));
+  ["toc", "name", "problem", "journey", "bridge", "map", "design", "canvas", "next"].forEach((id) => so.observe(document.getElementById(id)));
 
   // 換手機畫面：舊圖淡出、新圖淡入
   function swap(screen, src, alt) {
@@ -746,6 +794,27 @@
       btn.textContent = "店家按「接單」";
     }
   });
+
+  // 目錄：浮動按鈕＋面板，標出目前讀到的段落
+  const TOC = ["name", "problem", "journey", "bridge", "features", "map", "design", "system", "film", "canvas", "next"];
+  const fab = document.getElementById("tocFab");
+  const dlg = document.getElementById("tocDlg");
+  const tocNow = document.getElementById("tocNow");
+  const tocLinks = [...dlg.querySelectorAll("a")];
+  const tocTop = document.getElementById("toc");
+  addEventListener("scroll", () => fab.classList.toggle("on", tocTop.getBoundingClientRect().bottom < 0), { passive: true });
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const i = TOC.indexOf(e.target.id);
+    tocLinks.forEach((a, j) => a.setAttribute("aria-current", String(j === i)));
+    tocNow.textContent = String(i + 1).padStart(2, "0") + " / " + TOC.length;
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  TOC.forEach((id) => spy.observe(document.getElementById(id)));
+  fab.addEventListener("click", () => { dlg.showModal(); (dlg.querySelector('a[aria-current="true"]') || tocLinks[0]).focus(); });
+  document.getElementById("tocClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  tocLinks.forEach((a) => a.addEventListener("click", () => dlg.close()));
+  dlg.addEventListener("close", () => fab.focus());
 
   // 品牌取名：把 Chill 和 Picnic 合起來
   const word = document.getElementById("word");
