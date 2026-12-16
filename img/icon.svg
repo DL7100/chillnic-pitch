@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <!-- Chillnic App 圖示：太陽＋野餐墊（取自原型標誌），四周留白給手機裁成圓角或圓形 -->
-  <rect width="512" height="512" fill="#F3F1EB"/>
-  <g transform="translate(256 262) scale(3) translate(-61 -60)">
-    <circle cx="86" cy="38" r="22" fill="#D9B56A"/>
-    <g transform="rotate(-8 60 68)">
-      <path d="M24 42 H96 Q104 42 104 50 V92 C94 100 82 100 72 94 C62 88 50 88 40 94 C30 100 22 100 16 94 V50 Q16 42 24 42 Z" fill="#FFFFFF" stroke="#4F5D47" stroke-width="7" stroke-linejoin="round"/>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="318 330 1300 1300">
+<!-- Chillnic App 圖示：野餐籃＋小路＋葉子（使用者提供，向量重畫），四周留白給手機裁成圓角或圓形 -->
+<rect x="318" y="330" width="1300" height="1300" fill="#F3F1EB"/>
+<defs><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><path d="M560 1115 C640 1170 720 1190 800 1165 C875 1145 935 1068 1005 998 C1075 928 1140 886 1200 886 C1270 886 1330 910 1375 945" fill="none" stroke="#000" stroke-width="80" stroke-linecap="round"/><path d="M1150 842 C1180 792 1205 762 1247 732" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round"/></mask><clipPath id="body"><path d="M685 955 H1245 Q1272 955 1270 985 C1262 1085 1235 1170 1180 1225 C1140 1263 1100 1277 1060 1277 H865 C800 1277 755 1240 720 1185 C690 1120 668 1040 662 985 Q660 955 685 955 Z"/></clipPath></defs>
+<g mask="url(#cut)"><path d="M805 975 C805 790 880 720 963 720 C1050 720 1100 800 1120 900" fill="none" stroke="#D5BDA3" stroke-width="36"/><path d="M685 955 H1245 Q1272 955 1270 985 C1262 1085 1235 1170 1180 1225 C1140 1263 1100 1277 1060 1277 H865 C800 1277 755 1240 720 1185 C690 1120 668 1040 662 985 Q660 955 685 955 Z" fill="#D5BDA3"/><path clip-path="url(#body)" d="M900 1100 C935 1068 970 1033 1005 998 C1075 928 1140 886 1200 886 L1400 885 L1400 1100 L1255 1100 C1215 1145 1160 1172 1100 1172 C1060 1172 1000 1160 940 1110 Z" fill="#70836E"/><path d="M1160 838 C1130 790 1150 715 1290 680 C1302 760 1262 832 1160 838 Z" fill="#70836E"/></g>
+<path d="M560 1115 C640 1170 720 1190 800 1165 C875 1145 935 1068 1005 998 C1075 928 1140 886 1200 886 C1270 886 1330 910 1375 945" fill="none" stroke="#70836E" stroke-width="36" stroke-linecap="round"/>
 </svg>
