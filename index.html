@@ -208,6 +208,76 @@
   footer .mark span{font-family:var(--serif);letter-spacing:.5em;color:var(--moss)}
   footer .fine{font-size:13px;color:var(--smoke);max-width:680px;margin:40px auto 0;line-height:1.9}
 
+  /* 品牌取名 */
+  .name-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;margin-top:56px}
+  .word{background:var(--card);border-radius:32px;padding:48px 40px;box-shadow:0 6px 20px rgba(31,36,32,.05);text-align:center}
+  .word .en{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(54px,7vw,92px);line-height:1;letter-spacing:-.01em;display:inline-flex;align-items:baseline}
+  .word .en .pic{display:inline-block;overflow:hidden;max-width:2.2em;color:var(--cheese);transition:max-width .6s var(--ease-out),opacity .45s var(--ease-out)}
+  .word .en .gap{display:inline-block;width:.35em;transition:width .6s var(--ease-out)}
+  .word.merged .en .pic{max-width:0;opacity:0}
+  .word.merged .en .gap{width:0}
+  .word .zh{font-family:var(--serif);font-size:clamp(34px,4vw,48px);letter-spacing:.3em;margin-top:24px;color:var(--moss)}
+  .word .tag-line{font-family:var(--display);font-style:italic;font-size:24px;color:var(--smoke);margin-top:18px}
+  .word .btn{margin-top:28px}
+  .parts{display:grid;gap:12px}
+  .part{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;background:var(--card);border-radius:22px;padding:22px 26px;box-shadow:0 4px 14px rgba(31,36,32,.05)}
+  .part b{font-family:var(--display);font-style:italic;font-weight:500;font-size:34px;line-height:1}
+  .part b.zh{font-family:var(--serif);font-style:normal;font-size:34px;color:var(--moss)}
+  .part p{margin:0;color:var(--smoke);font-size:16px}
+  .part p strong{color:var(--ink);font-weight:600}
+
+  /* 顧客旅程地圖 */
+  .jmap{margin-top:56px;background:var(--card);border-radius:32px;padding:36px 36px 28px;box-shadow:0 6px 20px rgba(31,36,32,.05)}
+  .jscroll{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:6px}
+  .jgrid{display:grid;grid-template-columns:118px repeat(6,minmax(150px,1fr));min-width:1020px}
+  .jgrid > *{padding:14px 14px;border-top:1px solid var(--line);font-size:14px;line-height:1.75}
+  .jgrid .rh{font-size:12px;letter-spacing:.2em;color:var(--moss);padding-left:0;position:sticky;left:0;z-index:1;background:var(--card)}
+  .jgrid .stage{border-top:0;padding:0 6px 10px}
+  .jgrid .stage button{width:100%;min-height:64px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;transition:background .25s var(--ease-out),color .25s,border-color .25s}
+  .jgrid .stage button small{display:block;font-family:var(--display);font-size:15px;color:var(--smoke);line-height:1.2}
+  .jgrid .stage button span{font-family:var(--serif);font-size:17px;letter-spacing:.06em}
+  .jgrid .stage button[aria-pressed="true"]{background:var(--moss);color:var(--paper);border-color:var(--moss)}
+  .jgrid .stage button[aria-pressed="true"] small{color:var(--cheese-text)}
+  .jgrid .c{color:var(--smoke);transition:background .25s}
+  .jgrid .c.on{background:var(--moss-tint);color:var(--ink)}
+  .jgrid .c.fix{color:var(--ink)}
+  .jgrid .c.fix.on{background:var(--cheese-tint)}
+  .jgrid .curve{grid-column:2 / -1;padding:6px 0 0;border-top:1px solid var(--line)}
+  .jgrid .curve svg{display:block;width:100%;height:120px;overflow:visible}
+  .jgrid .curve text{font-size:12px;fill:var(--smoke);font-family:var(--sans)}
+  .jgrid .curve circle{transition:r .25s var(--ease-out),fill .25s}
+  .jnote{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:var(--smoke)}
+  .swipe-hint{display:none;color:var(--moss)}
+  .jdetail{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center;margin-top:28px}
+  .jdetail .phone{width:240px}
+  .jdetail h3{font-size:24px;margin-bottom:12px}
+  .jdetail p{margin:0 0 10px;color:var(--smoke)}
+  .jdetail .fixline{background:var(--cheese-tint);border-radius:14px;padding:14px 18px;color:var(--ink);font-size:16px}
+
+  /* 商業九宮格 */
+  .bmc{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:12px;margin-top:56px}
+  .blk{background:var(--card);border-radius:20px;padding:24px 22px;box-shadow:0 4px 14px rgba(31,36,32,.05)}
+  .blk h3{font-size:17px;letter-spacing:.1em;margin-bottom:4px}
+  .blk .en{font-family:var(--display);font-style:italic;font-size:15px;color:var(--smoke);display:block;margin-bottom:10px}
+  .blk ul{margin:0;padding:0;list-style:none;font-size:14.5px;color:var(--smoke);line-height:1.75}
+  .blk li{padding:6px 0;border-top:1px solid var(--line)}
+  .blk li:first-child{border-top:0}
+  .blk.kp{grid-column:1 / 3;grid-row:1 / 3}
+  .blk.ka{grid-column:3 / 5;grid-row:1}
+  .blk.kr{grid-column:3 / 5;grid-row:2}
+  .blk.vp{grid-column:5 / 7;grid-row:1 / 3;background:var(--moss);color:var(--paper)}
+  .blk.vp .en{color:var(--cheese-text)}
+  .blk.vp ul{color:rgba(249,246,240,.88)}
+  .blk.vp li{border-color:rgba(249,246,240,.18)}
+  .blk.vp li b{color:var(--cheese-text);font-weight:600}
+  .blk.cr{grid-column:7 / 9;grid-row:1}
+  .blk.ch{grid-column:7 / 9;grid-row:2}
+  .blk.cs{grid-column:9 / 11;grid-row:1 / 3}
+  .blk.cost{grid-column:1 / 6;grid-row:3}
+  .blk.rev{grid-column:6 / 11;grid-row:3}
+  .blk.hyp{background:transparent;box-shadow:none;border:2px dashed #D8D2C4}
+  .hyp-tag{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--error-text);background:var(--cheese-tint);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle;font-family:var(--sans)}
+
   @media (max-width: 960px){
     nav.links{display:none}
     section{padding:84px 0}
@@ -226,6 +296,15 @@
     .feat{grid-template-columns:1fr}
     .feat .phone{margin:0 auto -120px}
     .swatches{grid-template-columns:repeat(2,1fr)}
+    .name-wrap,.jdetail{grid-template-columns:1fr}
+    .jdetail .phone{margin:0 auto}
+    .jmap{padding:24px 16px 20px}
+    .jgrid{grid-template-columns:72px repeat(6,minmax(150px,1fr));min-width:972px}
+    .jgrid .rh{letter-spacing:.08em}
+    .swipe-hint{display:inline}
+    .bmc{grid-template-columns:1fr 1fr;grid-template-rows:none}
+    .bmc .blk{grid-column:auto;grid-row:auto}
+    .bmc .blk.vp,.bmc .blk.cost,.bmc .blk.rev{grid-column:1 / -1}
   }
   @media (max-width: 520px){
     .wrap{padding:0 20px}
@@ -234,6 +313,8 @@
     .hero-art{height:500px}
     .journey .phone,.slider{width:280px}
     .phone.sm{width:230px}
+    .bmc{grid-template-columns:1fr}
+    .part{grid-template-columns:80px 1fr;padding:18px 20px}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -249,7 +330,7 @@
   <div class="wrap">
     <a class="brand" href="#hero" aria-label="Chillnic 憩覓，回到最上方"><img src="img/icon.svg" alt=""><b>Chillnic</b><span>憩覓</span></a>
     <nav class="links" aria-label="頁面段落">
-      <a href="#problem">問題</a><a href="#journey">產品</a><a href="#bridge">橋樑</a><a href="#design">設計</a><a href="#next">下一步</a>
+      <a href="#name">品牌</a><a href="#problem">問題</a><a href="#journey">產品</a><a href="#bridge">橋樑</a><a href="#map">旅程</a><a href="#design">設計</a><a href="#canvas">九宮格</a><a href="#next">下一步</a>
     </nav>
   </div>
 </header>
@@ -270,6 +351,30 @@
         <div class="paint"><img src="img/hero.jpg" alt=""></div>
         <span class="caption">大安森林公園（水彩插畫）</span>
         <div class="phone"><div class="island"></div><div class="screen"><img src="img/home.jpg" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="name" style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">品牌取名</p>
+        <h2>Chillnic 憩覓：<span class="nw">找個地方，</span><span class="nw">好好休息。</span></h2>
+        <p class="lead">英文名把「放鬆」和「野餐」合成一個字，中文名取「休息」和「尋找」兩個字。名字本身就是這個產品要做的事。</p>
+      </div>
+      <div class="name-wrap">
+        <div class="word reveal" id="word">
+          <div class="en" aria-label="Chill 加 Picnic，合成 Chillnic"><span aria-hidden="true">Chill</span><span class="gap" aria-hidden="true"></span><span class="pic" aria-hidden="true">Pic</span><span aria-hidden="true">nic</span></div>
+          <div class="zh">憩覓</div>
+          <div class="tag-line">chill out, picnic in.</div>
+          <button class="btn ghost" type="button" id="mergeBtn" aria-pressed="false">把兩個字合起來</button>
+        </div>
+        <div class="parts">
+          <div class="part reveal"><b>Chill</b><p><strong>放鬆、慢下來。</strong>不趕行程，在樹蔭下待一個下午。</p></div>
+          <div class="part reveal"><b>Picnic</b><p><strong>野餐。</strong>取後半的 nic 接在 Chill 後面，讀起來仍像 picnic。</p></div>
+          <div class="part reveal"><b class="zh">憩</b><p><strong>休息。</strong>休憩、小憩的憩。</p></div>
+          <div class="part reveal"><b class="zh">覓</b><p><strong>尋找。</strong>尋覓的覓：替你找到附近做野餐籃的店。</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -385,6 +490,37 @@
     </div>
   </section>
 
+  <section id="map" style="padding-top:20px">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">顧客旅程地圖</p>
+        <h2>從「想去野餐」<span class="nw">到「記下好店」。</span></h2>
+        <p class="lead">把一次野餐拆成六個階段，看顧客在每個階段做什麼、卡在哪裡，以及 App 怎麼接住。點上方的階段可以看對應的畫面。</p>
+      </div>
+      <div class="jmap reveal">
+        <div class="jscroll" tabindex="0" aria-label="顧客旅程地圖，可以左右捲動">
+          <div class="jgrid" id="jgrid">
+            <div class="rh stage" style="padding-top:0">階段</div><div class="stage"><button type="button" aria-pressed="true" data-i="0"><small>I</small><span>想野餐</span></button></div><div class="stage"><button type="button" aria-pressed="false" data-i="1"><small>II</small><span>挑籃子</span></button></div><div class="stage"><button type="button" aria-pressed="false" data-i="2"><small>III</small><span>送出預約</span></button></div><div class="stage"><button type="button" aria-pressed="false" data-i="3"><small>IV</small><span>等店家接單</span></button></div><div class="stage"><button type="button" aria-pressed="false" data-i="4"><small>V</small><span>取餐出發</span></button></div><div class="stage"><button type="button" aria-pressed="false" data-i="5"><small>VI</small><span>野餐之後</span></button></div>
+            <div class="rh">顧客在做</div><div class="c on" data-col="0">天氣不錯，想找個公園坐坐</div><div class="c" data-col="1">比較店家、時段、人數，看天氣</div><div class="c" data-col="2">選份數、確認時段後送出</div><div class="c" data-col="3">送出後等店家回覆</div><div class="c" data-col="4">取籃子、借野餐墊，走到公園</div><div class="c" data-col="5">還墊子，記下好吃的店</div>
+            <div class="rh">接觸點</div><div class="c on" data-col="0">首頁</div><div class="c" data-col="1">規劃頁</div><div class="c" data-col="2">預約面板</div><div class="c" data-col="3">我的行程</div><div class="c" data-col="4">我的行程</div><div class="c" data-col="5">美食地圖</div>
+            <div class="rh">情緒</div><div class="curve"><svg viewBox="0 0 900 120" preserveAspectRatio="none" role="img" aria-label="情緒曲線（設計假設）：期待、猶豫、安心、不確定、輕鬆、滿足"><line x1="0" x2="900" y1="60" y2="60" stroke="#ECE8E0" stroke-dasharray="4 6"/><path d="M75,54 C100,58 175,76 225,76 C275,75 325,49 375,51 C425,52 475,84 525,83 C575,82 625,52 675,43 C725,35 800,33 825,31" fill="none" stroke="#4F5D47" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="75" cy="54" r="7" fill="#4F5D47" data-dot="0"/><text x="75" y="40" text-anchor="middle">期待</text><circle cx="225" cy="76" r="5" fill="#D9B56A" data-dot="1"/><text x="225" y="62" text-anchor="middle">猶豫</text><circle cx="375" cy="51" r="5" fill="#D9B56A" data-dot="2"/><text x="375" y="37" text-anchor="middle">安心</text><circle cx="525" cy="83" r="5" fill="#D9B56A" data-dot="3"/><text x="525" y="69" text-anchor="middle">不確定</text><circle cx="675" cy="43" r="5" fill="#D9B56A" data-dot="4"/><text x="675" y="29" text-anchor="middle">輕鬆</text><circle cx="825" cy="31" r="5" fill="#D9B56A" data-dot="5"/><text x="825" y="17" text-anchor="middle">滿足</text></svg></div>
+            <div class="rh">痛點</div><div class="c on" data-col="0">不知道從哪裡開始，附近有哪些店能外帶</div><div class="c" data-col="1">一家一家查很花時間，又怕當天下雨</div><div class="c" data-col="2">打電話、加每家店的 LINE，人數一改又要再說一次</div><div class="c" data-col="3">不確定店家有沒有看到訂單</div><div class="c" data-col="4">臨出門才發現少帶東西</div><div class="c" data-col="5">好店吃過就忘了</div>
+            <div class="rh">設計回應</div><div class="c fix on" data-col="0">首頁只問「今天想去哪裡野餐？」，今天可訂的籃子直接排好</div><div class="c fix" data-col="1">所有籃子放在同一個列表；降雨機率高時直接建議改期</div><div class="c fix" data-col="2">一張訂單票整理好所有資訊，經官方 LINE 轉給店家</div><div class="c fix" data-col="3">狀態與進度即時更新；店家太久沒回，寫「店家未回覆」並可取消</div><div class="c fix" data-col="4">取餐倒數與出發前清單；接單、降雨由系統自動打勾</div><div class="c fix" data-col="5">在地圖標「去過」「推薦」、寫心得，蓋進自己的集章冊</div>
+          </div>
+        </div>
+        <div class="jnote"><span>情緒與痛點是<b style="color:var(--error-text)">設計假設</b>，尚未經使用者訪談驗證；設計回應都是 App 裡已經做出來的功能。</span><span class="swipe-hint">左右滑動看完整旅程 →</span></div>
+        <div class="jdetail" aria-live="polite">
+          <div class="phone"><div class="island"></div><div class="screen" id="jmScreen"><img src="img/home.jpg" alt="首頁畫面"></div></div>
+          <div>
+            <h3 id="jmTitle">I · 想野餐</h3>
+            <p id="jmPain">痛點：不知道從哪裡開始，附近有哪些店能外帶</p>
+            <p class="fixline" id="jmFix">首頁只問「今天想去哪裡野餐？」，今天可訂的籃子直接排好</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="design">
     <div class="wrap">
       <div class="reveal">
@@ -474,6 +610,27 @@
     </div>
   </section>
 
+  <section id="canvas" style="padding-top:20px">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">商業九宮格</p>
+        <h2>一張圖看懂 Chillnic <span class="nw">怎麼運作。</span></h2>
+        <p class="lead">七格依照 App 目前的設計填寫；虛線框的「成本結構」和「收益來源」是待驗證的假設，還沒有定案，也不寫金額。</p>
+      </div>
+      <div class="bmc">
+        <article class="blk kp reveal"><h3>關鍵夥伴</h3><span class="en">Key Partners</span><ul><li>公園周邊做野餐籃的餐飲店家</li><li>LINE 官方帳號：訂單送到店家的管道</li><li>OpenStreetMap、OpenFreeMap：地圖與公園資料</li></ul></article>
+        <article class="blk ka reveal"><h3>關鍵活動</h3><span class="en">Key Activities</span><ul><li>開發與維護合作店家</li><li>維運預約、訂單轉送與行程</li><li>整理公園設施與活動資訊</li></ul></article>
+        <article class="blk kr reveal"><h3>關鍵資源</h3><span class="en">Key Resources</span><ul><li>預約與行程系統</li><li>合作店家網絡（目前為示範）</li><li>美食地圖與品牌設計系統</li></ul></article>
+        <article class="blk vp reveal"><h3>價值主張</h3><span class="en">Value Propositions</span><ul><li><b>給顧客</b>　選公園、挑籃子、送出就好，不用一家一家找；天氣、野餐墊、出發清單一起顧好</li><li><b>給店家</b>　不用裝新 App，在熟悉的 LINE 接單；多一個被想野餐的人看見的管道</li><li><b>給兩邊</b>　把野餐的好店記在自己的美食地圖上</li></ul></article>
+        <article class="blk cr reveal"><h3>顧客關係</h3><span class="en">Customer Relationships</span><ul><li>會員等級：藍卡、銀卡、金卡（示範規則）</li><li>見面禮與生日禮折價券（示範規則）</li><li>官方 LINE 即時通知訂單狀態</li></ul></article>
+        <article class="blk ch reveal"><h3>通路</h3><span class="en">Channels</span><ul><li>手機網頁 App，可加到主畫面</li><li>官方 LINE</li><li>與朋友共享美食地圖（準備中）</li></ul></article>
+        <article class="blk cs reveal"><h3>顧客區隔</h3><span class="en">Customer Segments</span><ul><li>想在城市公園野餐的人：朋友、家人、情侶</li><li>公園周邊、願意做外帶野餐籃的餐飲店家</li><li>喜歡記錄、分享美食的人</li></ul></article>
+        <article class="blk cost hyp reveal"><h3>成本結構<span class="hyp-tag">待驗證的假設</span></h3><span class="en">Cost Structure</span><ul><li>App 開發與後端維運</li><li>店家開發與客服</li><li>會員優惠（折價券）</li></ul></article>
+        <article class="blk rev hyp reveal"><h3>收益來源<span class="hyp-tag">待驗證的假設</span></h3><span class="en">Revenue Streams</span><ul><li>向合作店家收取媒合服務費</li><li>店家曝光方案</li><li>進階會員方案</li></ul></article>
+      </div>
+    </div>
+  </section>
+
   <section id="next" style="padding-top:20px">
     <div class="wrap">
       <div class="reveal">
@@ -531,7 +688,7 @@
   const so = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["problem", "journey", "bridge", "design", "next"].forEach((id) => so.observe(document.getElementById(id)));
+  ["name", "problem", "journey", "bridge", "map", "design", "canvas", "next"].forEach((id) => so.observe(document.getElementById(id)));
 
   // 換手機畫面：舊圖淡出、新圖淡入
   function swap(screen, src, alt) {
@@ -589,6 +746,32 @@
       btn.textContent = "店家按「接單」";
     }
   });
+
+  // 品牌取名：把 Chill 和 Picnic 合起來
+  const word = document.getElementById("word");
+  const mergeBtn = document.getElementById("mergeBtn");
+  mergeBtn.addEventListener("click", () => {
+    const on = !word.classList.contains("merged");
+    word.classList.toggle("merged", on);
+    mergeBtn.setAttribute("aria-pressed", String(on));
+    mergeBtn.textContent = on ? "再拆開來看" : "把兩個字合起來";
+  });
+
+  // 顧客旅程地圖
+  const JM = [["I", "想野餐", "首頁", "不知道從哪裡開始，附近有哪些店能外帶", "首頁只問「今天想去哪裡野餐？」，今天可訂的籃子直接排好", "img/home.jpg"], ["II", "挑籃子", "規劃頁", "一家一家查很花時間，又怕當天下雨", "所有籃子放在同一個列表；降雨機率高時直接建議改期", "img/plan.jpg"], ["III", "送出預約", "預約面板", "打電話、加每家店的 LINE，人數一改又要再說一次", "一張訂單票整理好所有資訊，經官方 LINE 轉給店家", "img/book.jpg"], ["IV", "等店家接單", "我的行程", "不確定店家有沒有看到訂單", "狀態與進度即時更新；店家太久沒回，寫「店家未回覆」並可取消", "img/trip-pending.jpg"], ["V", "取餐出發", "我的行程", "臨出門才發現少帶東西", "取餐倒數與出發前清單；接單、降雨由系統自動打勾", "img/trip.jpg"], ["VI", "野餐之後", "美食地圖", "好店吃過就忘了", "在地圖標「去過」「推薦」、寫心得，蓋進自己的集章冊", "img/map.jpg"]];
+  const jgrid = document.getElementById("jgrid");
+  const jmScreen = document.getElementById("jmScreen");
+  jgrid.querySelectorAll(".stage button").forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.i;
+    jgrid.querySelectorAll(".stage button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    jgrid.querySelectorAll("[data-col]").forEach((c) => c.classList.toggle("on", +c.dataset.col === i));
+    jgrid.querySelectorAll("[data-dot]").forEach((c) => { const on = +c.dataset.dot === i; c.setAttribute("r", on ? 7 : 5); c.setAttribute("fill", on ? "#4F5D47" : "#D9B56A"); });
+    const [r, n, where, pain, fix, img] = JM[i];
+    document.getElementById("jmTitle").textContent = r + " · " + n;
+    document.getElementById("jmPain").textContent = "痛點：" + pain;
+    document.getElementById("jmFix").textContent = fix;
+    swap(jmScreen, img, where + "畫面");
+  }));
 
   // 淺色／深色拖拉比較
   const slider = document.getElementById("slider");
